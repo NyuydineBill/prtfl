@@ -198,9 +198,10 @@ export default async function ProjectPage({
         <section className="mt-12">
           <h2 className="mb-5 text-3xl font-semibold text-foreground sm:text-4xl">What I built</h2>
           <div className="border-t border-border">
-            {project.areas.map((area) => (
+            {project.areas.map((area, index) => (
               <Disclosure
                 key={area.title}
+                open={index === 0}
                 summary={
                   <span className="grid gap-1 sm:grid-cols-[16rem_1fr] sm:items-baseline sm:gap-6">
                     <span className="text-xl font-medium sm:text-2xl">{area.title}</span>
