@@ -101,6 +101,7 @@ export function ChatWidget() {
           <div className="flex shrink-0 items-center gap-2 border-t border-border p-3">
             <input
               value={input}
+              maxLength={1000}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSend();
