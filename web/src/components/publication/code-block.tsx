@@ -17,6 +17,7 @@ const LANG_ALIASES: Record<string, string> = {
 
 const LANG_LABELS: Record<string, string> = {
   http: "HTTP",
+  html: "HTML",
   json: "JSON",
   shellscript: "Shell",
   python: "Python",
@@ -29,7 +30,7 @@ const LANG_LABELS: Record<string, string> = {
   text: "Text",
 };
 
-const LOADED = ["http", "json", "shellscript", "python", "typescript", "tsx", "javascript", "sql", "markdown", "yaml"];
+const LOADED = ["http", "html", "json", "shellscript", "python", "typescript", "tsx", "javascript", "sql", "markdown", "yaml"];
 
 let highlighter: Promise<HighlighterCore> | null = null;
 
@@ -41,6 +42,7 @@ function getHighlighter() {
     ],
     langs: [
       import("@shikijs/langs/http"),
+      import("@shikijs/langs/html"),
       import("@shikijs/langs/json"),
       import("@shikijs/langs/shellscript"),
       import("@shikijs/langs/python"),
@@ -70,6 +72,8 @@ export async function CodeBlock({ code, lang }: { code: string; lang?: string })
       lang: resolved,
       themes: { dark: "github-dark-default", light: "github-light-default" },
       defaultColor: false,
+      // The default 500ms cap miscolours lines on a cold start, while grammars compile.
+      tokenizeTimeLimit: 0,
     });
   }
 

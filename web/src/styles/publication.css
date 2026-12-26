@@ -19,7 +19,6 @@
   --pub-violet: #a99bf5;
   --pub-warn: #f2a65a;
   --pub-code-bg: #0c111b;
-  --pub-shiki: var(--shiki-dark);
   --pub-radius: 0.75rem;
   color: var(--pub-text);
 }
@@ -425,7 +424,8 @@
   tab-size: 2;
 }
 .pub-code-body pre code { color: var(--pub-ink); }
-.pub-code-body .shiki span { color: var(--pub-shiki); }
+.pub-code-body .shiki span { color: var(--shiki-dark); }
+.pub-print .pub-code-body .shiki span { color: var(--shiki-light); }
 
 /* ---------- Tables ---------- */
 .pub-table-wrap {
@@ -974,7 +974,6 @@
   --pub-violet: #5b46c9;
   --pub-warn: #b45309;
   --pub-code-bg: #f6f8fb;
-  --pub-shiki: var(--shiki-light);
   background: #fff;
   color: var(--pub-text);
   font-size: 10pt;

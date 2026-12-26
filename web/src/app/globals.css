@@ -111,6 +111,38 @@ body::before {
   border: none;
   padding: 0;
 }
+.prose-article .pub-code {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.prose-article .pub-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.5rem 0.4rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.prose-article .pub-code-lang { font-family: var(--font-mono), ui-monospace, monospace; }
+.prose-article .pub-code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.35rem;
+}
+.prose-article .pub-code-copy:hover { color: var(--foreground); background: var(--surface-high); }
+.prose-article .pub-code pre {
+  background: none;
+  border: none;
+  border-radius: 0;
+  line-height: 1.7;
+}
+.prose-article .pub-code pre code { color: var(--foreground); }
+.prose-article .pub-code .shiki span { color: var(--shiki-dark); }
 .prose-article hr {
   border-color: var(--border);
 }
