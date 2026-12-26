@@ -1,3 +1,5 @@
+import { COVER_BY_SLUG } from "./cover-by-slug";
+
 /**
  * Curated Unsplash covers (no text overlays). Free to use under the Unsplash license.
  * Assigned deterministically from a seed so refreshes stay stable per post.
@@ -122,6 +124,11 @@ export function pickCoverPhotoUrl(opts: {
   cluster?: string;
   tags?: string[] | null;
 }) {
+  const picked = COVER_BY_SLUG[opts.seed];
+  if (picked) {
+    return `https://images.unsplash.com/photo-${picked}?auto=format&fit=crop&w=1792&h=1024&q=80`;
+  }
+
   const cluster = opts.cluster ?? inferClusterFromTags(opts.tags);
   const pool = CLUSTER_POOLS[cluster] ?? FALLBACK_POOL;
   return pool[hash(opts.seed) % pool.length]!;

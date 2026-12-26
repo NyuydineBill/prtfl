@@ -189,6 +189,13 @@ export default function HomePage() {
               </p>
             </div>
           ))}
+          <p className="text-base text-muted lg:col-span-3">
+            I&apos;ve also contributed to <span className="text-foreground">Fedora OS</span> through
+            Outreachy, and to <span className="text-foreground">Daytona</span>.{" "}
+            <Link href="/experience" className="text-accent hover:underline">
+              See what I worked on
+            </Link>
+          </p>
         </Reveal>
       </section>
 

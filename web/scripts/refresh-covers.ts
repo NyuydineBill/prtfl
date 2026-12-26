@@ -4,10 +4,12 @@
  *
  *   npx tsx scripts/refresh-covers.ts
  *   npx tsx scripts/refresh-covers.ts --only-svg=true
+ *   npx tsx scripts/refresh-covers.ts --picked=true   only articles listed in cover-by-slug.ts
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { COVER_BY_SLUG } from "../src/lib/covers/cover-by-slug";
 import { pickCoverPhotoUrl } from "../src/lib/covers/cover-photos";
 
 function loadEnv() {
@@ -37,7 +39,8 @@ function arg(name: string, fallback?: string) {
 
 async function main() {
   loadEnv();
-  const onlySvg = arg("only-svg", "true") !== "false";
+  const onlyPicked = arg("picked") === "true";
+  const onlySvg = !onlyPicked && arg("only-svg", "true") !== "false";
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) throw new Error("Missing Supabase env");
@@ -53,6 +56,7 @@ async function main() {
   if (error) throw error;
 
   const targets = (posts ?? []).filter((post) => {
+    if (onlyPicked) return post.slug in COVER_BY_SLUG;
     if (!onlySvg) return true;
     const cover = post.cover_image ?? "";
     return cover.endsWith(".svg") || cover.includes("image/svg") || !cover;
@@ -87,7 +91,7 @@ async function main() {
       const publicUrl = admin.storage.from("post-images").getPublicUrl(path).data.publicUrl;
       const { error: updateError } = await admin
         .from("posts")
-        .update({ cover_image: publicUrl, updated_at: new Date().toISOString() })
+        .update({ cover_image: publicUrl })
         .eq("id", post.id);
       if (updateError) throw new Error(updateError.message);
       console.log(`  → ${publicUrl}`);

@@ -80,12 +80,21 @@ export const experience: ExperienceEntry[] = [
   },
   {
     role: "Open Source Contributor",
-    org: "Daytona & Outreachy (Fedora)",
+    org: "Fedora (Outreachy)",
+    location: "Remote",
+    period: "1 month",
+    highlights: [
+      "Reached the second stage of Outreachy, the contribution period, and spent a month contributing to Fedora OS.",
+      "Improved core modules, test coverage, and documentation, and helped make onboarding easier for new contributors.",
+    ],
+  },
+  {
+    role: "Open Source Contributor",
+    org: "Daytona",
     location: "Freelance",
     period: "2024 - 2025",
     highlights: [
       "Contributed backend modules to Daytona, an open-source development-environment platform, working alongside its core maintainers on container orchestration features.",
-      "Improved core modules, test coverage, and documentation under Outreachy (Fedora OS), and helped streamline onboarding for incoming contributors.",
     ],
   },
 ];
