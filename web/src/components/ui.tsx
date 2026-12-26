@@ -40,7 +40,7 @@ export function SectionHeading({
   const Heading = as;
 
   return (
-    <div className="mb-8 max-w-2xl sm:mb-12">
+    <div className="mb-6 max-w-2xl sm:mb-10">
       {eyebrow && (
         <p className="font-mono text-xs uppercase tracking-wider text-accent">
           {typeof index === "number" && (
@@ -49,7 +49,9 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <Heading className="mt-2 text-2xl font-semibold text-foreground sm:mt-3 sm:text-3xl md:text-4xl">
+      <Heading className={`font-semibold text-foreground ${eyebrow ? "mt-2 sm:mt-3" : ""} ${
+          as === "h1" ? "text-4xl leading-[1.05] sm:text-6xl" : "text-2xl sm:text-3xl md:text-4xl"
+        }`}>
         {title}
       </Heading>
       {description && (

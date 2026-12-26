@@ -1,6 +1,6 @@
 import { skillGroups } from "@/lib/data/skills";
 import { SectionHeading } from "@/components/ui";
-import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
+import { Reveal } from "@/components/reveal";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -14,32 +14,24 @@ export default function StackPage() {
   return (
     <div>
       <Reveal>
-        <SectionHeading
-          as="h1"
-          index={1}
-          eyebrow="Technical stack"
-          title="Tools I work with"
-          description="The languages, frameworks, and infrastructure I use day to day across backend, frontend, mobile, AI, and cloud."
-        />
+        <SectionHeading as="h1" title="Tools I work with" />
       </Reveal>
-      <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
+      <dl className="border-t border-border">
         {skillGroups.map((group) => (
-          <RevealItem key={group.category}>
-            <div className="h-full rounded-lg border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
+          <Reveal key={group.category}>
+            <div className="group grid gap-3 border-b border-border py-6 sm:grid-cols-[14rem_1fr] sm:gap-8">
+              <dt className="pt-1 text-base text-muted transition-colors group-hover:text-accent">
                 {group.category}
-              </h3>
-              <ul className="mt-3 flex flex-col gap-1.5">
+              </dt>
+              <dd className="flex flex-wrap gap-x-6 gap-y-1.5 text-xl font-medium text-foreground sm:text-2xl">
                 {group.items.map((item) => (
-                  <li key={item} className="text-base text-muted">
-                    {item}
-                  </li>
+                  <span key={item}>{item}</span>
                 ))}
-              </ul>
+              </dd>
             </div>
-          </RevealItem>
+          </Reveal>
         ))}
-      </RevealGroup>
+      </dl>
     </div>
   );
 }

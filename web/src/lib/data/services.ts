@@ -128,6 +128,7 @@ export const services: Service[] = [
       "Staff augmentation for tiny unrelated tickets with no ownership",
     ],
     relatedProjectSlugs: [
+      "revision-panda",
       "resolvemeq",
       "jotecho",
       "deligon",

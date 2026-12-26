@@ -31,7 +31,9 @@ Education: ${profile.education.map((e) => `${e.credential}${e.honours ? `, ${e.h
   sections.push(`# Projects\n${projects
     .map(
       (p) =>
-        `- ${p.name} (${p.category}, ${p.role}, ${p.period}, status: ${p.status}): ${p.overview}`,
+        `- ${p.name} (${p.category}, ${p.role}, ${p.period}, status: ${p.status}): ${p.overview}${(p.areas ?? [])
+          .map((a) => `\n  - ${a.title}: ${a.points.map((pt) => `${pt.label}: ${pt.text}`).join(" ")}`)
+          .join("")}`,
     )
     .join("\n")}`);
 
@@ -47,7 +49,7 @@ Education: ${profile.education.map((e) => `${e.credential}${e.honours ? `, ${e.h
     .join("\n")}`);
 
   sections.push(`# Teaching\n${teaching
-    .map((t) => `- ${t.role} at ${t.org} (${t.period}): ${t.summary}`)
+    .map((t) => `- ${t.role} at ${t.org}${t.period ? ` (${t.period})` : ""}: ${t.summary}`)
     .join("\n")}`);
 
   sections.push(`# Leadership\n${leadership

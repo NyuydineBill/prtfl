@@ -1,13 +1,15 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { projects } from "@/lib/data/projects";
 import { servicesForProject } from "@/lib/data/services";
+import { Disclosure } from "@/components/disclosure";
 import { Chip, Eyebrow } from "@/components/ui";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 import { ProjectFlowDiagram } from "@/components/project-diagram";
-import { ProjectVisualPlaceholder } from "@/components/project-visual-placeholder";
+import { PipelinePanel } from "@/components/showcase/pipeline-scene";
+import { ProductFrame } from "@/components/showcase/product-frame";
+import { ProjectVisual } from "@/components/showcase/project-art";
 import { GithubIcon } from "@/components/brand-icons";
 import { ProjectUpvote } from "@/components/project-upvote";
 import { JsonLd } from "@/components/json-ld";
@@ -89,7 +91,7 @@ export default async function ProjectPage({
       <Reveal>
         <div className="mt-6">
           <Eyebrow>{project.category}</Eyebrow>
-          <h1 className="mt-2 text-3xl font-semibold text-foreground sm:text-4xl">
+          <h1 className="mt-2 max-w-4xl text-4xl font-semibold leading-[1.05] text-foreground sm:text-6xl">
             {project.name}
           </h1>
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
@@ -131,26 +133,28 @@ export default async function ProjectPage({
         </p>
       </Reveal>
 
-      {(project.diagram || project.screenshot || project.hasVisual) && (
-        <Reveal delay={0.05} className="mt-8">
-          {project.diagram ? (
+      <Reveal delay={0.05} className="mt-10">
+        {project.slug === "self-healing-cicd" ? (
+          <PipelinePanel />
+        ) : project.screenshot && project.screenshotSize ? (
+          <ProductFrame
+            src={project.screenshot}
+            alt={`${project.name} screenshot`}
+            width={project.screenshotSize[0]}
+            height={project.screenshotSize[1]}
+            sizes="(min-width: 1280px) 1216px, 100vw"
+          />
+        ) : (
+          <div className="group relative aspect-[16/10] max-w-3xl overflow-hidden rounded-xl border border-border bg-surface">
+            <ProjectVisual project={project} sizes="768px" />
+          </div>
+        )}
+        {project.diagram && (
+          <div className="mt-6">
             <ProjectFlowDiagram steps={project.diagram} />
-          ) : project.screenshot ? (
-            <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface">
-              <Image
-                src={project.screenshot}
-                alt={`${project.name} screenshot`}
-                fill
-                sizes="(min-width: 768px) 720px, 100vw"
-                className="object-cover object-top"
-                priority
-              />
-            </div>
-          ) : (
-            <ProjectVisualPlaceholder name={project.name} />
-          )}
-        </Reveal>
-      )}
+          </div>
+        )}
+      </Reveal>
 
       {(project.problem || project.solution) && (
         <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2" stagger={0.06}>
@@ -175,6 +179,47 @@ export default async function ProjectPage({
             </RevealItem>
           )}
         </RevealGroup>
+      )}
+
+      {project.numbers && (
+        <Reveal className="mt-12">
+          <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+            {project.numbers.map((item) => (
+              <div key={item.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-base text-muted">{item.label}</dt>
+                <dd className="text-4xl font-semibold text-foreground sm:text-6xl">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      )}
+
+      {project.areas && (
+        <section className="mt-12">
+          <h2 className="mb-5 text-3xl font-semibold text-foreground sm:text-4xl">What I built</h2>
+          <div className="border-t border-border">
+            {project.areas.map((area) => (
+              <Disclosure
+                key={area.title}
+                summary={
+                  <span className="grid gap-1 sm:grid-cols-[16rem_1fr] sm:items-baseline sm:gap-6">
+                    <span className="text-xl font-medium sm:text-2xl">{area.title}</span>
+                    <span className="text-base text-muted">{area.summary}</span>
+                  </span>
+                }
+              >
+                <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+                  {area.points.map((point) => (
+                    <div key={point.label}>
+                      <dt className="text-base font-medium text-foreground">{point.label}</dt>
+                      <dd className="mt-1 text-base leading-relaxed text-muted">{point.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Disclosure>
+            ))}
+          </div>
+        </section>
       )}
 
       <Reveal delay={0.05} className="mt-12">

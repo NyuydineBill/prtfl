@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import type { Post } from "@/lib/posts";
-import { SectionHeading, Chip } from "@/components/ui";
+import { SectionHeading } from "@/components/ui";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { pageMetadata } from "@/lib/site";
@@ -31,8 +31,6 @@ export default async function ArticlesPage() {
       <Reveal>
         <SectionHeading
           as="h1"
-          index={1}
-          eyebrow="Writing"
           title="Articles"
           description="Notes on software architecture, AI systems, and building production software."
         />
@@ -50,50 +48,50 @@ export default async function ArticlesPage() {
       {!posts || posts.length === 0 ? (
         <p className="text-base text-muted">No articles published yet. Check back soon.</p>
       ) : (
-        <RevealGroup className="flex flex-col gap-4" stagger={0.06}>
-          {posts.map((post: Post) => (
-            <RevealItem key={post.id}>
-              <Link
-                href={`/articles/${post.slug}`}
-                className="group block overflow-hidden rounded-lg border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
-              >
-                {post.cover_image && (
-                  <div className="relative aspect-[21/9] w-full">
-                    <Image
-                      src={post.cover_image}
-                      alt={`Cover image for ${post.title}`}
-                      fill
-                      sizes="(min-width: 768px) 720px, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                <div className="p-6">
-                  <span className="font-mono text-xs text-muted">
-                    {post.published_at &&
-                      new Date(post.published_at).toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
-                  </span>
-                  <h2 className="mt-2 text-xl font-medium text-foreground group-hover:text-accent">
-                    {post.title}
-                  </h2>
-                  {post.excerpt && (
-                    <p className="mt-2 text-base leading-relaxed text-muted">{post.excerpt}</p>
-                  )}
-                  {post.tags.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {post.tags.map((tag) => (
-                        <Chip key={tag}>{tag}</Chip>
-                      ))}
+        <RevealGroup className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
+          {(posts as Post[]).map((post, index) => {
+            const lead = index === 0;
+            return (
+              <RevealItem key={post.id} className={lead ? "sm:col-span-2 lg:col-span-3" : ""}>
+                <Link
+                  href={`/articles/${post.slug}`}
+                  className={`group block ${lead ? "lg:grid lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-10" : ""}`}
+                >
+                  {post.cover_image && (
+                    <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border">
+                      <Image
+                        src={post.cover_image}
+                        alt=""
+                        fill
+                        sizes={lead ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"}
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
+                        priority={lead}
+                      />
                     </div>
                   )}
-                </div>
-              </Link>
-            </RevealItem>
-          ))}
+                  <div className="mt-4">
+                    {post.published_at && (
+                      <span className="font-mono text-xs text-muted">
+                        {new Date(post.published_at).toLocaleDateString("en-US", {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        })}
+                      </span>
+                    )}
+                    <h2
+                      className={`mt-2 font-medium text-foreground group-hover:text-accent ${lead ? "text-3xl leading-tight sm:text-4xl" : "text-xl"}`}
+                    >
+                      {post.title}
+                    </h2>
+                    {lead && post.excerpt && (
+                      <p className="mt-3 text-lg leading-relaxed text-muted">{post.excerpt}</p>
+                    )}
+                  </div>
+                </Link>
+              </RevealItem>
+            );
+          })}
         </RevealGroup>
       )}
     </div>

@@ -7,10 +7,22 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { NavLinks } from "@/components/nav-links";
+import { Spotlight } from "@/components/showcase/spotlight";
 import { Footer } from "@/components/footer";
 import { ChatWidget } from "@/components/chat-widget";
 import { ResumeRequestButton } from "@/components/resume-request";
 import { profile } from "@/lib/data/profile";
+
+// Visual pages use the full width. Reading and admin pages keep the sidebar.
+const fullWidthRoutes = ["/work", "/services", "/experience", "/community", "/stack", "/contact"];
+
+function isFullWidth(pathname: string | null) {
+  if (!pathname) return false;
+  if (pathname === "/" || pathname === "/articles") return true;
+  return fullWidthRoutes.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
+}
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -23,7 +35,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
+      <Spotlight />
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
@@ -99,7 +112,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-12 px-4 sm:px-8">
-        {/* Persistent sidebar (desktop only) */}
+        {/* Sidebar (desktop only) */}
+        {!isFullWidth(pathname) && (
         <aside className="hidden shrink-0 lg:sticky lg:top-16 lg:block lg:h-fit lg:w-64 lg:pt-8 lg:pb-14">
           <Image
             src="/profile.jpeg"
@@ -131,6 +145,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <span className="text-sm text-muted">{profile.location}</span>
           </div>
         </aside>
+        )}
 
         <main className="min-w-0 flex-1 pt-6 pb-12 sm:pt-8 sm:pb-20">
           {children}

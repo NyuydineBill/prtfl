@@ -1,10 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { GraduationCap, Users, Award, Sparkles } from "lucide-react";
 import { teaching } from "@/lib/data/teaching";
 import { leadership } from "@/lib/data/leadership";
 import { certifications } from "@/lib/data/certifications";
-import { SectionHeading, Chip } from "@/components/ui";
+import { SectionHeading } from "@/components/ui";
 import { Timeline, TimelineItem } from "@/components/timeline";
 import { OrgBadge } from "@/components/org-badge";
 import { Gallery } from "@/components/gallery";
@@ -23,22 +22,8 @@ export default function CommunityPage() {
   const otherCerts = certifications.filter((c) => !c.featured);
 
   return (
-    <div className="flex flex-col gap-14 sm:gap-20 lg:gap-24">
-      <div>
-        <SectionHeading
-          as="h1"
-          index={1}
-          eyebrow="Beyond the code"
-          title="Teaching, leadership & community"
-          description="Software is most of what I do, but not all of it. I tutor, I've trained people on the ground, and I've led a technical community. Looking for mentoring? See the mentoring service."
-        />
-        <Link
-          href="/services/engineering-mentoring"
-          className="-mt-4 inline-block text-sm text-accent hover:underline sm:-mt-8"
-        >
-          Engineering mentoring engagements →
-        </Link>
-      </div>
+    <div className="flex flex-col gap-12 sm:gap-16">
+      <SectionHeading as="h1" title="Teaching & community" description="I tutor, I train people in person, and I've led a student tech community." />
 
       {/* Teaching */}
       <section>
@@ -58,24 +43,13 @@ export default function CommunityPage() {
                     <h3 className="font-medium text-foreground">
                       {entry.role} · {entry.org}
                     </h3>
-                    <span className="font-mono text-xs text-muted">{entry.period}</span>
+                    {entry.period && (
+                      <span className="font-mono text-xs text-muted">{entry.period}</span>
+                    )}
                   </div>
                   <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
                     {entry.summary}
                   </p>
-                  <ul className="mt-3 flex max-w-2xl flex-col gap-2">
-                    {entry.responsibilities.map((point) => (
-                      <li key={point} className="text-base leading-relaxed text-muted">
-                        <span className="mr-2 text-accent">›</span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {entry.skills.map((skill) => (
-                      <Chip key={skill}>{skill}</Chip>
-                    ))}
-                  </div>
                   <Gallery photos={entry.photos} alt={`${entry.role} at ${entry.org}`} />
                 </div>
               </div>
@@ -105,19 +79,6 @@ export default function CommunityPage() {
                   <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
                     {entry.summary}
                   </p>
-                  <ul className="mt-3 flex max-w-2xl flex-col gap-2">
-                    {entry.responsibilities.map((point) => (
-                      <li key={point} className="text-base leading-relaxed text-muted">
-                        <span className="mr-2 text-accent">›</span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {entry.skills.map((skill) => (
-                      <Chip key={skill}>{skill}</Chip>
-                    ))}
-                  </div>
                 </div>
               </div>
             </RevealItem>
@@ -151,13 +112,6 @@ export default function CommunityPage() {
                     <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
                       {featuredCert.summary}
                     </p>
-                  )}
-                  {featuredCert.skills && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {featuredCert.skills.map((skill) => (
-                        <Chip key={skill}>{skill}</Chip>
-                      ))}
-                    </div>
                   )}
                 </div>
                 {featuredCert.certificateImage && (

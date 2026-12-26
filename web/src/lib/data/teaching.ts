@@ -2,7 +2,7 @@ export type TeachingRole = {
   role: string;
   org: string;
   logo?: string;
-  period: string;
+  period?: string;
   summary: string;
   responsibilities: string[];
   skills: string[];
@@ -13,7 +13,6 @@ export const teaching: TeachingRole[] = [
   {
     role: "Software Engineering & Programming Tutor",
     org: "Preply",
-    period: "Ongoing",
     summary:
       "Work as an online programming tutor on Preply, helping students understand software engineering concepts through one-on-one lessons: programming fundamentals, web development, algorithms, debugging, project architecture, and software engineering best practices.",
     responsibilities: [

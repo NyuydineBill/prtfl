@@ -63,7 +63,7 @@ export default async function ServicePage({
 
       <Reveal className="mt-6">
         <Eyebrow>{service.category}</Eyebrow>
-        <h1 className="mt-2 text-3xl font-semibold text-foreground sm:text-4xl">
+        <h1 className="mt-2 max-w-4xl text-4xl font-semibold leading-[1.05] text-foreground sm:text-6xl">
           {service.headline}
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{service.summary}</p>

@@ -16,12 +16,21 @@ export const experience: ExperienceEntry[] = [
     summary:
       "Work across backend, frontend, mobile, AI, and cloud engineering on Deligon, a skills-first talent intelligence platform that evolved from UmEmployed into verified-profile hiring.",
     highlights: [
-      "Designed and built the Django and Django REST Framework backend, including API architecture, OAuth2-based authentication, and Stripe/PayPal payment integration.",
-      "Built React dashboard interfaces that surface AI outputs (resume scores, match results, recommendations, and skill evidence) in a form recruiters and candidates can act on directly.",
-      "Built the cross-platform React Native app end to end, shipped it to both the Google Play Store and Apple App Store, and maintained it in production.",
-      "Built resume parsing, resume scoring, AI job matching, skill extraction, an AI recommendation system, MCQ interview-question generation, a Career Roadmap engine, and a Skills Guide engine.",
-      "Deployed on Azure and Docker, migrated databases to PostgreSQL with Alembic, and maintained CI/CD and infrastructure across AWS S3, RDS, Lambda, and IAM.",
-      "Helped evolve the product from UmEmployed into Deligon: persistent candidate profiles, skills validation, and recruiter discovery grounded in demonstrated ability.",
+      "Built the Django REST backend: 500+ API routes, about 140 data models, Stripe subscriptions, real-time messaging, and 2,200+ tests.",
+      "Built AI matching, semantic candidate search, a recruiter assistant, and adaptive skills tests with computer-vision monitoring.",
+      "Run production on Azure Container Apps with GitHub Actions deploys, autoscaling, monitoring, and a Kafka pipeline that keeps search up to date.",
+      "Built the Next.js web platform (100+ pages) and the React Native app (100+ screens), live on the App Store and Google Play.",
+      "Moved the live product and its mobile apps from UmEmployed to the Deligon brand and domain.",
+      "Ran the earlier UmEmployed infrastructure on AWS S3, RDS, Lambda, and IAM.",
+    ],
+  },
+  {
+    role: "Lead Front-End Developer",
+    org: "Revision Panda",
+    location: "revisionpanda.com",
+    period: "2026",
+    highlights: [
+      "Lead front-end development of an adaptive learning platform for British, Cambridge, and International exam boards, serving learners, parents, and tutors.",
     ],
   },
   {
@@ -53,7 +62,7 @@ export const experience: ExperienceEntry[] = [
     role: "Full-Stack Software Engineer",
     org: "Various US Clients",
     location: "USA (Remote)",
-    period: "2023 - Present",
+    period: "2023 - 2026",
     highlights: [
       "Designed and shipped web applications with Django, React, and Tailwind CSS, deployed with Kubernetes Helm and GitHub Actions.",
       "Engineered production client websites including Anedian Group LLC (U.S. African food e-commerce), Hope Restoration, and the Faye Suleiman Foundation.",

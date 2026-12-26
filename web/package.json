@@ -11,7 +11,8 @@
     "articles:generate:local": "tsx scripts/generate-scheduled-posts-local.ts",
     "articles:refresh-covers": "tsx scripts/refresh-covers.ts",
     "resources:seed": "tsx scripts/seed-resources-local.ts",
-    "resources:pdf": "tsx scripts/build-resource-pdf.ts"
+    "resources:pdf": "tsx scripts/build-resource-pdf.ts",
+    "resume:pdf": "tsx scripts/build-resume.ts"
   },
   "dependencies": {
     "@shikijs/langs": "^4.6.0",

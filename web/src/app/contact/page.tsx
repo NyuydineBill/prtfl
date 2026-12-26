@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { profile } from "@/lib/data/profile";
 import { SectionHeading } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
@@ -17,17 +16,9 @@ export default function ContactPage() {
       <Reveal>
         <SectionHeading
           as="h1"
-          index={1}
-          eyebrow="Get in touch"
-          title="Contact"
-          description="Open to select remote engagements across AI products, full-stack development, architecture consulting, and mentoring. The fastest way to reach me is email."
+          title="Let's talk"
+          description="Tell me what you're building. A few lines is enough to start."
         />
-
-        <p className="mb-6 -mt-4 text-sm text-muted sm:-mt-8">
-          <Link href="/services" className="text-accent hover:underline">
-            Review services before writing →
-          </Link>
-        </p>
 
         <div className="mb-10 flex flex-wrap gap-3">
           <a

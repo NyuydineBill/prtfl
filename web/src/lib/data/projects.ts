@@ -8,6 +8,8 @@ export type Project = {
   period: string;
   status: string;
   featured?: boolean;
+  /** One short line for cards and the home page. */
+  tagline: string;
   summary: string;
   overview: string;
   problem?: string;
@@ -16,11 +18,16 @@ export type Project = {
   keyFeatures?: string[];
   engineeringHighlights?: string[];
   challenges?: string[];
+  /** Headline figures, shown large on the project page. */
+  numbers?: { value: string; label: string }[];
+  /** Deeper write-up by discipline. Collapsed on the page, so it can carry detail. */
+  areas?: { title: string; summary: string; points: { label: string; text: string }[] }[];
   impact?: string;
   stack: string[];
   diagram?: string[];
-  hasVisual?: boolean;
   screenshot?: string;
+  /** Intrinsic [width, height] of the screenshot. */
+  screenshotSize?: [number, number];
   links?: ProjectLink[];
 };
 
@@ -32,6 +39,7 @@ export const projects: Project[] = [
   {
     slug: "self-healing-cicd",
     name: "Self-Healing CI/CD Pipelines Using AI",
+    tagline: "CI/CD pipelines that find and fix their own failures.",
     category: "Research · Artificial Intelligence · DevOps",
     role: "Sole Researcher & Engineer · B.Eng. Final-Year Research",
     period: "2025 - 2026",
@@ -82,16 +90,18 @@ export const projects: Project[] = [
   {
     slug: "resolvemeq",
     name: "ResolveMeQ",
-    category: "SaaS · Artificial Intelligence · Founder",
-    role: "Founder, Sole Architect & Engineer",
-    period: "2025 - Present",
+    tagline: "AI that triages and resolves IT helpdesk tickets.",
+    screenshot: "/projects/resolvemeq-app.jpg",
+    screenshotSize: [1903, 961],
+    category: "SaaS · Artificial Intelligence",
+    role: "Creator & Lead Engineer",
+    period: "2025",
     status: "Beta · early adopters",
     featured: true,
     summary:
       "AI-powered SaaS platform for IT-helpdesk automation, taken from concept to a deployed beta.",
     overview:
       "ResolveMeQ automates IT-helpdesk ticket triage and resolution. It's architected as a modular, service-oriented system so the AI workload, the core business logic, and the client can each be built, deployed, and scaled independently.",
-    screenshot: "/projects/resolvemeq.png",
     highlights: [
       "Designed the architecture up front as a modular, service-oriented system, separating the Django core API, a FastAPI AI service, and the React client into independently deployable services, keeping AI workloads isolated and each piece free to scale on its own.",
       "Built the Django backend and REST API with authentication, authorization, subscription billing via DODO Payments, and the core business logic, backed by a normalized PostgreSQL schema with indexing and query tuning for ticket and workflow data.",
@@ -106,9 +116,12 @@ export const projects: Project[] = [
   {
     slug: "jotecho",
     name: "JotEcho",
+    tagline: "One idea in, posts for twelve channels out.",
+    screenshot: "/projects/jotecho.jpg",
+    screenshotSize: [1156, 722],
     category: "SaaS · Artificial Intelligence · Creator Tools",
     role: "Lead Full-Stack & AI Engineer",
-    period: "2026 - Present",
+    period: "2026",
     status: "Live · growing · Free + Creator trial",
     featured: true,
     summary:
@@ -150,6 +163,7 @@ export const projects: Project[] = [
   {
     slug: "data2csv",
     name: "Data2CSV",
+    tagline: "CSV, Excel and JSON export for Django Admin.",
     category: "Open Source · Python · Django",
     role: "Creator & Maintainer",
     period: "Open source",
@@ -190,6 +204,9 @@ export const projects: Project[] = [
   {
     slug: "deligon",
     name: "Deligon",
+    tagline: "Hiring based on skills people can prove.",
+    screenshot: "/projects/deligon.jpg",
+    screenshotSize: [1380, 862],
     category: "SaaS · Artificial Intelligence · Talent Intelligence",
     role: "Full-Stack & AI Engineer",
     period: "2023 - Present",
@@ -203,38 +220,113 @@ export const projects: Project[] = [
       "Traditional job boards force candidates to re-enter the same information for every role, while recruiters drown in keyword-matched applications that say little about what someone can actually do.",
     solution:
       "Built a connected product where resume parsing, scoring, skill extraction, adaptive assessment, job matching, and recommendation engines feed web dashboards and a mobile app, then evolved the system toward persistent profiles and conversational recruiter discovery under the Deligon brand.",
-    screenshot: "/projects/umemployed.png",
-    highlights: [
-      "Designed and built the Django and Django REST Framework backend: API architecture, OAuth2-based authentication and authorization, and Stripe/PayPal payment integration.",
-      "Built React dashboard interfaces that surface AI outputs (resume scores, match results, recommendations, and skill evidence) in a form recruiters and candidates can act on directly.",
-      "Built the cross-platform React Native app end to end and shipped it to both the Google Play Store and Apple App Store, including release management and production maintenance.",
-      "Built resume parsing, resume scoring, AI job matching, skill extraction, an AI recommendation system, MCQ interview-question generation, a Career Roadmap engine, and a Skills Guide engine.",
-      "Deployed on Azure and Docker, migrated to PostgreSQL with Alembic, and maintained CI/CD and infrastructure across AWS S3, RDS, Lambda, and IAM.",
-      "Supported the product evolution from UmEmployed into Deligon: verified skills, persistent candidate profiles, and talent discovery grounded in demonstrated ability rather than keywords alone.",
+    numbers: [
+      { value: "500+", label: "API routes" },
+      { value: "~140", label: "Data models" },
+      { value: "2,200+", label: "Backend tests" },
+      { value: "100+", label: "Mobile screens" },
     ],
-    keyFeatures: [
-      "Skills-first candidate profiles",
-      "Resume parsing and scoring",
-      "Adaptive skill assessments",
-      "AI job matching and recommendations",
-      "Recruiter discovery workflows",
-      "Web dashboards and mobile apps",
-    ],
-    engineeringHighlights: [
-      "Artificial Intelligence",
-      "Talent Intelligence",
-      "Mobile Engineering",
-      "Full-Stack Engineering",
-      "Cloud Infrastructure",
+    areas: [
+      {
+        title: "Backend",
+        summary: "Django APIs for web and mobile, with payments, messaging and assessments.",
+        points: [
+          { label: "APIs", text: "REST APIs in Django and Django REST Framework, documented with OpenAPI, across 500+ routes." },
+          { label: "Data", text: "PostgreSQL modelling across about 140 models, with pgvector for AI search." },
+          { label: "Access", text: "JWT sessions, Google and Apple sign-in, two-factor authentication, rate limiting, and field-level encryption of personal data." },
+          { label: "Payments", text: "Stripe checkout, subscription plans, team seats, and signature-verified webhooks." },
+          { label: "Real time", text: "WebSocket messaging and live notifications with Django Channels and Redis." },
+          { label: "Background work", text: "70+ Celery tasks for email, AI work, file processing, and scheduled jobs." },
+          { label: "Assessments", text: "Scoring based on Item Response Theory, with computer vision to detect cheating." },
+          { label: "Testing", text: "2,200+ backend tests." },
+        ],
+      },
+      {
+        title: "AI & machine learning",
+        summary: "Matching, search and assessments that explain their results.",
+        points: [
+          { label: "Language models", text: "Resume extraction, job description analysis, career roadmaps, and interview coaching with Whisper speech-to-text, using structured outputs." },
+          { label: "Agents", text: "A recruiter assistant that answers questions about candidates, and an agent that finds and structures job listings." },
+          { label: "Semantic search", text: "Embedding pipelines on pgvector with section-level chunking, typo correction, and reranking that explains each match." },
+          { label: "Adaptive testing", text: "A two-parameter Item Response Theory engine that estimates ability after each answer and picks the next question." },
+          { label: "Computer vision", text: "Assessment monitoring with Azure AI Vision and Face." },
+          { label: "Evaluation", text: "Test query sets measuring recall, precision, and ranking quality decide what ships." },
+          { label: "Safety", text: "Prompt injection defences, permissions enforced in code, and screening that refuses searches on protected characteristics." },
+          { label: "Cost", text: "Usage tracking per feature, daily budgets, and batch processing." },
+        ],
+      },
+      {
+        title: "Cloud & DevOps",
+        summary: "A production platform on Azure that deploys on every merge.",
+        points: [
+          { label: "Hosting", text: "Azure Container Apps running separate API, worker, scheduler, and search services, with managed PostgreSQL, Redis, and Blob Storage." },
+          { label: "CI/CD", text: "GitHub Actions builds, tags, and deploys every backend merge. Web pull requests get type and build checks." },
+          { label: "Containers", text: "Dockerized Django and Celery services, a private Azure Container Registry, and automated image cleanup." },
+          { label: "Scaling", text: "HTTP autoscaling, health probes, and PgBouncer connection pooling, scaled up for a live demo with 500 students." },
+          { label: "Data pipelines", text: "Change data capture from PostgreSQL through Debezium and Azure Event Hubs (Kafka) keeps search up to date." },
+          { label: "Security", text: "Key Vault secrets, managed identities, private file storage, scheduled security reviews, and an incident response plan." },
+          { label: "Monitoring", text: "Azure Monitor and Log Analytics, with alerts on database and access problems." },
+          { label: "Domain migration", text: "Moved the live product to a new domain by running both in parallel, with 301 redirects and a rollback plan." },
+          { label: "Cost", text: "Right-sized compute, database, cache, registry, and logging to fit a fixed monthly budget." },
+        ],
+      },
+      {
+        title: "Web",
+        summary: "A Next.js platform for job seekers and employers.",
+        points: [
+          { label: "Platform", text: "100+ pages in Next.js, React, and TypeScript, plus an internal dashboard for users, analytics, and assessment review." },
+          { label: "Interface", text: "Reusable, responsive components with Tailwind CSS, Radix UI, and Framer Motion." },
+          { label: "Data", text: "Caching and syncing with TanStack Query, and validated forms with React Hook Form and Zod." },
+          { label: "Interactive tools", text: "Camera-monitored assessments, recorded interview practice, a voice assistant, a rich text job editor, and PDF generation." },
+          { label: "SEO and speed", text: "Server rendering, cached pages, structured data, and on-demand loading of heavy components." },
+        ],
+      },
+      {
+        title: "Mobile",
+        summary: "One codebase, live on the App Store and Google Play.",
+        points: [
+          { label: "Apps", text: "100+ screens in React Native, Expo, and TypeScript for job seekers and employers." },
+          { label: "Rebrand", text: "Moved an existing app to the Deligon brand without losing its store identity." },
+          { label: "Messaging", text: "Live chat over WebSockets with automatic reconnection, push notifications, and deep links to the right screen." },
+          { label: "Sign-in", text: "Email, Google, and Apple login, two-factor authentication, and secure token storage on the device." },
+          { label: "Hiring tools", text: "Job posting, application review, candidate search, and interview scheduling." },
+          { label: "Releases", text: "GitHub Actions and Expo EAS production builds, with automatic App Store Connect uploads." },
+        ],
+      },
     ],
     impact:
       "Production hiring platform used by candidates and recruiters, continuing to grow under the Deligon brand after starting life as UmEmployed.",
-    stack: ["Django", "Django REST Framework", "React", "React Native", "PostgreSQL", "Azure", "AWS", "Docker", "LLMs"],
+    stack: ["Python", "Django", "PostgreSQL", "pgvector", "Redis", "Celery", "Kafka", "Next.js", "React", "TypeScript", "React Native", "Expo", "OpenAI API", "LangChain", "Azure", "AWS", "Docker", "GitHub Actions"],
     links: [{ label: "Visit deligon.com", href: "https://www.deligon.com", kind: "demo" }],
+  },
+  {
+    slug: "revision-panda",
+    name: "Revision Panda",
+    tagline: "Revision that adapts when a child gets stuck.",
+    screenshot: "/projects/revision-panda-home.jpg",
+    screenshotSize: [1440, 836],
+    category: "EdTech · Frontend",
+    role: "Lead Front-End Developer",
+    period: "2026",
+    status: "Live · production",
+    featured: true,
+    summary:
+      "Adaptive learning platform mapped to British, Cambridge, and International exam boards. I lead front-end development.",
+    overview:
+      "Revision Panda helps learners from early years to final exams. A learner picks an exam board, year, and subject; the platform finds the misconception behind a lost mark, reteaches it in a short lesson, and brings it back for practice until it sticks. Parents get a weekly progress summary. I work on it as lead front-end developer.",
+    keyFeatures: [
+      "Board, year, and subject picker that opens a learning path",
+      "Adaptive practice",
+      "Short lessons and on-demand video",
+      "Weekly parent progress summaries",
+    ],
+    stack: ["Next.js", "React"],
+    links: [{ label: "Visit revisionpanda.com", href: "https://revisionpanda.com", kind: "demo" }],
   },
   {
     slug: "ai-chatbot",
     name: "AI Chatbot",
+    tagline: "A chat assistant that answers with context.",
     category: "Artificial Intelligence · Full Stack",
     role: "Full-Stack & AI Engineer",
     period: "Personal project",
@@ -269,6 +361,7 @@ export const projects: Project[] = [
   {
     slug: "dct-image-compression",
     name: "Image Compression Using DCT",
+    tagline: "JPEG-style compression, built from scratch.",
     category: "Computer Vision · Algorithms · Image Processing",
     role: "Software Engineer",
     period: "Personal project",
@@ -311,6 +404,9 @@ export const projects: Project[] = [
   {
     slug: "malegado",
     name: "Malegado",
+    tagline: "A home for learning languages and culture.",
+    screenshot: "/projects/malegado.jpg",
+    screenshotSize: [1440, 900],
     category: "Frontend · Production Engineering",
     role: "Frontend & Production Engineer · Skye8",
     period: "2025",
@@ -330,6 +426,9 @@ export const projects: Project[] = [
   {
     slug: "anedian-group",
     name: "Anedian Group",
+    tagline: "African groceries, retail and wholesale, online.",
+    screenshot: "/projects/anedian-group.jpg",
+    screenshotSize: [1440, 900],
     category: "E-commerce · Client Website · Full Stack",
     role: "Full-Stack Engineer · Client engagement",
     period: "Client work",
@@ -364,6 +463,9 @@ export const projects: Project[] = [
   {
     slug: "hope-restoration",
     name: "Hope Restoration",
+    tagline: "Counselling and peacebuilding in Bamenda.",
+    screenshot: "/projects/hope-restoration.jpg",
+    screenshotSize: [1440, 900],
     category: "Nonprofit · Client Website · Full Stack",
     role: "Full-Stack Engineer · Client engagement",
     period: "Client work",
@@ -398,6 +500,9 @@ export const projects: Project[] = [
   {
     slug: "faye-suleiman-foundation",
     name: "Faye Suleiman Foundation",
+    tagline: "Food, education and health support across Cameroon.",
+    screenshot: "/projects/faye-suleiman-foundation.jpg",
+    screenshotSize: [1440, 900],
     category: "Nonprofit · Client Website · Full Stack",
     role: "Full-Stack Engineer · Client engagement",
     period: "Client work",
@@ -438,6 +543,7 @@ export const projects: Project[] = [
   {
     slug: "cameroon-digital-trust-network",
     name: "Cameroon Digital Trust Network",
+    tagline: "Architecture for national-scale digital trust.",
     category: "Research & Development · Enterprise Architecture",
     role: "Lead Architect · Independent",
     period: "R&D",
@@ -457,6 +563,7 @@ export const projects: Project[] = [
   {
     slug: "z-learn",
     name: "Z-Learn",
+    tagline: "Learning paths that adapt to each student.",
     category: "EdTech · Full Stack",
     role: "Backend Architect · ZiloTech",
     period: "2023 - 2025",
@@ -476,6 +583,7 @@ export const projects: Project[] = [
   {
     slug: "yamo",
     name: "Yamo",
+    tagline: "Food delivery with live order tracking.",
     category: "Food Delivery · Mobile",
     role: "Mobile & Backend Engineer · ZiloTech",
     period: "2025",
@@ -494,6 +602,7 @@ export const projects: Project[] = [
   {
     slug: "landlordnde24",
     name: "LandlordNde24",
+    tagline: "Property management in a landlord’s pocket.",
     category: "Property Tech · Mobile",
     role: "Mobile Engineer · Freelance",
     period: "2024 - 2025",

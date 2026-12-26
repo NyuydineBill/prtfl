@@ -4,7 +4,7 @@ import { services } from "@/lib/data/services";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border pt-8 text-sm text-muted">
+    <footer className="mt-14 sm:mt-20 border-t border-border pt-8 text-sm text-muted">
       <div className="flex flex-col gap-8 sm:flex-row sm:justify-between">
         <div>
           <p className="text-foreground">© {new Date().getFullYear()} {profile.name}</p>

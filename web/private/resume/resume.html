@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nyuydine Bill Leynyuy - Software Engineer</title>
+<!-- One-page résumé. Edit here, then run: npm run resume:pdf
+     Fonts: Latin Modern (GUST Font License), converted from OTF to TTF so PDF text stays readable by ATS software. -->
+<style>
+  @font-face { font-family: LM; src: url(lmroman9-regular.ttf); }
+  @font-face { font-family: LM; font-weight: 700; src: url(lmroman9-bold.ttf); }
+  @font-face { font-family: LM; font-style: italic; src: url(lmroman9-italic.ttf); }
+  @font-face { font-family: LMDisplay; font-weight: 700; src: url(lmroman12-bold.ttf); }
+  @page { size: Letter; margin: 0.45in 0.65in; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 9pt/10.8pt LM, serif; color: #000; text-align: justify; hyphens: manual; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; }
+  h1 { font: 700 18pt/20pt LMDisplay; }
+  header p { margin-top: 3pt; }
+  h2 { font: 700 10.5pt/12pt LMDisplay; border-bottom: 0.5pt solid #000; padding-bottom: 1.5pt; margin: 8pt 0 4pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .row > :last-child { white-space: nowrap; }
+  .entry + .entry { margin-top: 5pt; }
+  ul { list-style: none; margin-top: 2pt; }
+  li { position: relative; padding-left: 14pt; margin-top: 1.4pt; }
+  li::before { content: "•"; position: absolute; left: 5pt; }
+  .skills p + p { margin-top: 1.4pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Nyuydine Bill Leynyuy</h1>
+  <p><a href="mailto:bill.engineering@outlook.com">bill.engineering@outlook.com</a> &nbsp;|&nbsp; +237 681 775 574 &nbsp;|&nbsp; Bamenda, Cameroon<br><a href="https://nyuydine.online">nyuydine.online</a> &nbsp;|&nbsp; <a href="https://github.com/NyuydineBill">github.com/NyuydineBill</a> &nbsp;|&nbsp; <a href="https://linkedin.com/in/nyuydine-bill">linkedin.com/in/nyuydine-bill</a></p>
+  <p><b>Software Engineer | Full-Stack, Applied AI &amp; Cloud</b></p>
+  <p>Software engineer who takes products from architecture to production across backend, web, mobile, AI, and cloud. Builds and runs a live hiring platform with web and mobile apps. First Class Honours graduate in Computer Engineering.</p>
+</header>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><b>Deligon (formerly UmEmployed)</b><i>2023 - Present</i></div>
+  <div class="row"><i>Full-Stack &amp; AI Engineer</i><span>USA (Remote)</span></div>
+  <ul>
+    <li>Built the Django REST backend for the web and mobile apps: 500+ API routes, about 140 data models, Stripe subscriptions, WebSocket messaging, 70+ background tasks, and 2,200+ automated tests.</li>
+    <li>Built AI candidate matching, semantic search on pgvector with LLM reranking, a recruiter assistant, and adaptive skills tests based on Item Response Theory with computer-vision monitoring.</li>
+    <li>Run production on Azure Container Apps with GitHub Actions deploys on every merge, autoscaling, monitoring, and a Kafka pipeline that keeps search current. Earlier UmEmployed infrastructure ran on AWS S3, RDS, Lambda, and IAM.</li>
+    <li>Shipped the Next.js web platform (100+ pages) and the React Native app (100+ screens), live on both app stores.</li>
+    <li>Moved the live product to a new brand and domain by running both in parallel, with redirects and a rollback plan.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Revision Panda</b><i>2026</i></div>
+  <div><i>Lead Front-End Developer</i></div>
+  <ul>
+    <li>Lead front-end development in Next.js for an adaptive learning platform covering British and international exam boards.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Skye8</b><i>2025</i></div>
+  <div class="row"><i>Software Engineer, AI &amp; Frontend</i><span>Remote</span></div>
+  <ul>
+    <li>Built a plagiarism-checking microservice with NLP and FastAPI, deployed in Docker with REST and gRPC endpoints.</li>
+    <li>Automated CI/CD with GitHub Actions, cutting deployment time by 40%, and built Grafana monitoring dashboards.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>ZiloTech</b><i>2023 - 2025</i></div>
+  <div class="row"><i>Full-Stack Engineer</i><span>Cameroon</span></div>
+  <ul>
+    <li>Built Yamo, a React Native and Django food delivery app with live order tracking; 1,000+ Google Play downloads.</li>
+    <li>Built the Z-Learn backend with adaptive AI tutoring, and shipped 20+ releases through Azure DevOps Pipelines.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Freelance</b><i>2023 - 2026</i></div>
+  <div class="row"><i>Full-Stack &amp; Mobile Engineer</i><span>Remote</span></div>
+  <ul>
+    <li>Shipped production websites for US and nonprofit clients, including Anedian Group, Hope Restoration, and the Faye Suleiman Foundation, and released the LandlordNde24 app on both stores.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span><b>ResolveMeQ</b>, <i>Creator &amp; Lead Engineer</i>, <a href="https://resolvemeq.net">resolvemeq.net</a></span><i>2025</i></div>
+  <ul>
+    <li>Designed and built an AI platform that triages and resolves IT support tickets, with separate Django, FastAPI, and React services. In beta with early adopters.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><b>JotEcho</b>, <i>AI Publishing Platform</i>, <a href="https://jotecho.com">jotecho.com</a></span><i>2026</i></div>
+  <ul>
+    <li>Built a live Next.js and Django product that turns one idea into drafts for twelve channels and publishes them.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Open Source</b><i>2024 - 2026</i></div>
+  <ul>
+    <li>Published two PyPI packages: django-admin-data-export (CSV, Excel, and JSON export for Django Admin) and <span style="white-space: nowrap">self-healing-cicd</span> (AI-assisted recovery of failed CI/CD pipelines, from my final-year research).</li>
+    <li>Contributed backend modules to Daytona, and tests and documentation through Outreachy (Fedora).</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><b>University of Bamenda</b><span>Bamenda, Cameroon</span></div>
+  <div class="row"><span>Bachelor of Engineering, Computer Engineering, <b>First Class Honours</b></span><i>December 2026</i></div>
+</div>
+<div class="entry">
+  <div class="row"><span><b>ALX Africa</b>, Software Engineering Program</span><i>2023 - 2024</i></div>
+</div>
+
+<h2>Skills &amp; Certifications</h2>
+<div class="skills">
+  <p><b>Languages &amp; Backend:</b> Python, TypeScript, JavaScript, Java, C, Django, FastAPI, Celery, PostgreSQL, Redis</p>
+  <p><b>Frontend &amp; Mobile:</b> React, Next.js, React Native, Expo, Tailwind CSS, TanStack Query</p>
+  <p><b>AI:</b> OpenAI API, LangChain, RAG, embeddings, pgvector, recommendation systems, NLP, computer vision, LLM evaluation</p>
+  <p><b>Cloud &amp; DevOps:</b> Azure, AWS, Docker, Kubernetes, Helm, GitHub Actions, Kafka, Cloudflare, Grafana, Prometheus</p>
+  <p><b>Certifications:</b> Software Engineer (ALX Africa), Azure Cloud Analyst (Microsoft Learn Student Ambassadors)</p>
+</div>
+</body>
+</html>
