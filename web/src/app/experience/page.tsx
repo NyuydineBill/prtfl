@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Briefcase, Globe, Smartphone, GitBranch, type LucideIcon } from "lucide-react";
 import { experience } from "@/lib/data/experience";
@@ -94,13 +95,52 @@ export default function ExperiencePage() {
           {profile.education.map((item) => (
             <div
               key={item.credential}
-              className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3"
+              className={`border-b border-border ${item.photos ? "pb-8" : "pb-3"}`}
             >
-              <div>
-                <p className="text-sm text-foreground">{item.credential}</p>
-                <p className="text-sm text-muted">{item.institution}</p>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h3 className="font-medium text-foreground">{item.credential}</h3>
+                  <p className="text-sm text-muted">
+                    {item.honours && <span className="text-gold">{item.honours} · </span>}
+                    {item.institution}
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-muted">{item.period}</span>
               </div>
-              <span className="font-mono text-xs text-muted">{item.period}</span>
+              {item.summary && (
+                <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">{item.summary}</p>
+              )}
+              {item.project && (
+                <Link
+                  href={item.project.href}
+                  className="mt-3 inline-block text-sm text-accent hover:underline"
+                >
+                  {item.project.label} →
+                </Link>
+              )}
+              {item.photos && (
+                // Flex-grow by aspect ratio keeps mixed crops at one shared height.
+                <div className="mt-6 flex max-w-2xl gap-3">
+                  {item.photos.map((photo) => (
+                    <div
+                      key={photo.src}
+                      className="relative min-w-0 basis-0 overflow-hidden rounded-lg border border-border"
+                      style={{
+                        flexGrow: photo.width / photo.height,
+                        aspectRatio: `${photo.width} / ${photo.height}`,
+                      }}
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(min-width: 720px) 430px, 62vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>

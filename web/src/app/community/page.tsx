@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Community",
   description:
-    "Teaching, mentorship, and leadership work: IT instruction, tutoring, and leading the Microsoft Learn Student Ambassadors chapter at the University of Bamenda.",
+    "Teaching, mentorship, and leadership work: IT instruction, tutoring, and past leadership of the Microsoft Learn Student Ambassadors chapter at the University of Bamenda.",
   path: "/community",
 });
 

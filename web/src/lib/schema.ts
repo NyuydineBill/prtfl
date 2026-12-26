@@ -7,6 +7,8 @@ import { absoluteUrl, siteName, siteUrl } from "@/lib/site";
 type BreadcrumbItem = { name: string; path: string };
 
 export function personSchema() {
+  const degree = profile.education[0];
+
   return {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -23,6 +25,13 @@ export function personSchema() {
       addressCountry: "CM",
     },
     sameAs: [profile.github, profile.linkedin],
+    alumniOf: { "@type": "CollegeOrUniversity", name: degree.institution },
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      name: [degree.credential, degree.honours].filter(Boolean).join(", "),
+      credentialCategory: "degree",
+      recognizedBy: { "@type": "CollegeOrUniversity", name: degree.institution },
+    },
     knowsAbout: [
       "Software architecture",
       "AI systems engineering",

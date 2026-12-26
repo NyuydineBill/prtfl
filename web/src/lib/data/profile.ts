@@ -1,3 +1,14 @@
+type Education = {
+  credential: string;
+  institution: string;
+  period: string;
+  honours?: string;
+  graduated?: string;
+  summary?: string;
+  project?: { label: string; href: string };
+  photos?: { src: string; alt: string; width: number; height: number }[];
+};
+
 export const profile = {
   name: "Nyuydine Bill Leynyuy",
   role: "Software Engineer · Full-Stack Developer · Applied AI",
@@ -44,18 +55,38 @@ export const profile = {
     "Artificial Intelligence",
     "Digital Trust & Verification",
   ],
+  // Most recent degree first: the home page and schema read education[0].
   education: [
     {
       credential: "B.Eng. Computer Engineering",
+      honours: "First Class Honours",
+      graduated: "2026",
       institution: "University of Bamenda",
       period: "2022 - 2026",
+      summary:
+        "Graduated in December 2026. My final-year research on self-healing CI/CD pipelines brought together the areas I work in most: applied AI, automation, and software architecture.",
+      project: { label: "Read the research case study", href: "/work/self-healing-cicd" },
+      photos: [
+        {
+          src: "/graduation/conferral.jpg",
+          alt: "Nyuydine, in cap and gown, receiving a certificate at the University of Bamenda convocation",
+          width: 1537,
+          height: 1023,
+        },
+        {
+          src: "/graduation/stole.jpg",
+          alt: "Nyuydine seated in a suit and class of 2026 stole that reads B.Eng. in Computer Engineering",
+          width: 1000,
+          height: 1250,
+        },
+      ],
     },
     {
       credential: "Software Engineering Program",
       institution: "ALX Africa",
       period: "2023 - 2024",
     },
-  ],
+  ] as Education[],
   identities: [
     "Software Engineer",
     "Software Architect",

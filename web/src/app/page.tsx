@@ -83,7 +83,7 @@ export default function HomePage() {
               <div className="leading-tight">
                 <p className="text-xs font-medium text-foreground">{degree.credential}</p>
                 <p className="font-mono text-[11px] text-muted">
-                  {degree.institution} · {degree.period}
+                  {degree.honours} · {degree.graduated}
                 </p>
               </div>
             </div>
@@ -120,19 +120,42 @@ export default function HomePage() {
       {/* About */}
       <Reveal>
         <SectionHeading index={1} eyebrow="About" title="How I work" />
-        <p className="max-w-3xl text-lg leading-relaxed text-muted">{profile.summary}</p>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
-          I hold a {degree.credential} from {degree.institution} ({degree.period}), alongside the production work below.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {profile.domains.map((domain) => (
-            <span
-              key={domain}
-              className="rounded-md border border-border px-2.5 py-1 text-xs text-muted"
-            >
-              {domain}
-            </span>
-          ))}
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-14">
+          <div>
+            <p className="max-w-3xl text-lg leading-relaxed text-muted">{profile.summary}</p>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+              I graduated from the {degree.institution} in {degree.graduated} with{" "}
+              <span className="text-foreground">{degree.honours}</span> in {degree.credential}, shipping
+              production software alongside my studies. My{" "}
+              <Link href="/work/self-healing-cicd" className="text-accent hover:underline">
+                final-year research
+              </Link>{" "}
+              applied AI to self-healing CI/CD pipelines.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {profile.domains.map((domain) => (
+                <span
+                  key={domain}
+                  className="rounded-md border border-border px-2.5 py-1 text-xs text-muted"
+                >
+                  {domain}
+                </span>
+              ))}
+            </div>
+          </div>
+          <figure className="w-full max-w-[16rem]">
+            <Image
+              src="/graduation/portrait.jpg"
+              alt={`${profile.name} in University of Bamenda graduation cap and gown`}
+              width={1200}
+              height={1500}
+              sizes="256px"
+              className="h-auto w-full rounded-lg border border-border"
+            />
+            <figcaption className="mt-3 font-mono text-xs leading-relaxed text-muted">
+              Class of {degree.graduated}
+            </figcaption>
+          </figure>
         </div>
       </Reveal>
 
@@ -233,7 +256,7 @@ export default function HomePage() {
                 Also an educator, mentor & community leader
               </h2>
               <p className="mt-1 max-w-xl text-base text-muted">
-                Tutoring, IT instruction, and leading the Microsoft Learn Student Ambassadors chapter at the University of Bamenda.
+                Tutoring, IT instruction, and past leadership of the Microsoft Learn Student Ambassadors chapter at the University of Bamenda.
               </p>
             </div>
           </div>
