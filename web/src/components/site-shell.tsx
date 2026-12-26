@@ -41,7 +41,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
             <Image
-              src="/profile.jpeg"
+              src="/portrait-square.jpg"
               alt={profile.name}
               width={34}
               height={34}
@@ -116,7 +116,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {!isFullWidth(pathname) && (
         <aside className="hidden shrink-0 lg:sticky lg:top-16 lg:block lg:h-fit lg:w-64 lg:pt-8 lg:pb-14">
           <Image
-            src="/profile.jpeg"
+            src="/portrait-square.jpg"
             alt={profile.name}
             width={76}
             height={76}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile } from "@/lib/data/profile";
 import { SectionHeading } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
@@ -45,7 +46,17 @@ export default function ContactPage() {
           </a>
         </div>
 
-        <ContactForm />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+          <ContactForm />
+          <Image
+            src="/hero-photo.jpg"
+            alt={`${profile.name} at a desk with a laptop`}
+            width={480}
+            height={600}
+            sizes="(min-width: 1024px) 20rem, (min-width: 640px) 24rem, 100vw"
+            className="aspect-[4/5] w-full rounded-2xl border border-border object-cover sm:max-w-sm"
+          />
+        </div>
       </Reveal>
     </div>
   );

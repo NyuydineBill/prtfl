@@ -15,7 +15,7 @@ export function personSchema() {
     "@id": `${siteUrl}/#person`,
     name: profile.name,
     url: siteUrl,
-    image: absoluteUrl("/profile.jpeg"),
+    image: absoluteUrl("/portrait-square.jpg"),
     jobTitle: profile.role,
     description: profile.summary,
     email: profile.email,

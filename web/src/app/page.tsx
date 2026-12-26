@@ -95,7 +95,7 @@ export default function HomePage() {
             <div className="absolute -inset-3 -z-10 rotate-2 rounded-[2rem] border border-accent/30" />
             <TiltCard className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl">
               <Image
-                src="/hero-photo.jpg"
+                src="/portrait.jpg"
                 alt={profile.name}
                 width={480}
                 height={600}
