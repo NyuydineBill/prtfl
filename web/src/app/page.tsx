@@ -4,7 +4,7 @@ import { GraduationCap, ArrowRight } from "lucide-react";
 import { profile } from "@/lib/data/profile";
 import { projects, type Project } from "@/lib/data/projects";
 import { experience } from "@/lib/data/experience";
-import { Eyebrow, StatusPill } from "@/components/ui";
+import { Eyebrow } from "@/components/ui";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 import { HeroHeadline } from "@/components/hero-headline";
 import { TiltCard } from "@/components/tilt-card";
@@ -64,12 +64,9 @@ export default function HomePage() {
       {/* Hero */}
       <section className="grid gap-12 pb-6 lg:grid-cols-[1.45fr_0.75fr] lg:items-center lg:gap-16 lg:py-10">
         <div>
-          <Reveal>
-            <StatusPill>Available for select engagements</StatusPill>
-          </Reveal>
           <HeroHeadline
             text={profile.headline}
-            className="mt-7 text-5xl font-semibold leading-[1.02] tracking-tight text-foreground sm:text-7xl xl:text-[5rem]"
+            className="text-5xl font-semibold leading-[1.02] tracking-tight text-foreground sm:text-7xl xl:text-[5rem]"
           />
           <Reveal delay={0.25}>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -86,6 +83,9 @@ export default function HomePage() {
                 Get in touch
               </Link>
             </div>
+            <p className="mt-6 text-base text-muted">
+              Available for select engagements, working remotely from {profile.location}.
+            </p>
           </Reveal>
         </div>
 
