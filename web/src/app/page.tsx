@@ -66,7 +66,7 @@ export default function HomePage() {
         <div>
           <HeroHeadline
             text={profile.headline}
-            className="text-5xl font-semibold leading-[1.02] tracking-tight text-foreground sm:text-7xl xl:text-[5rem]"
+            className="text-[min(10vw,4rem)] font-semibold leading-[1.08] tracking-tight text-foreground md:text-7xl md:leading-[1.02] xl:text-[5rem]"
           />
           <Reveal delay={0.25}>
             <div className="mt-10 flex flex-wrap gap-3">
